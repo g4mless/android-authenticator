@@ -47,3 +47,6 @@ screenshot-tests/build
 .claude/settings.local.json
 # Git LFS runner cache
 .lfs-storage
+
+# Lite fork signing key (never commit)
+signing/

@@ -64,6 +64,20 @@ android {
             proxyToken = atlasProxyToken
             apiPrefix = "authenticator-api"
         }
+
+        // Lite fork: target device is arm64-only (Galaxy A07), drop the
+        // armeabi-v7a and x86_64 native libraries set by the convention plugin.
+        ndk {
+            abiFilters.clear()
+            abiFilters += "arm64-v8a"
+        }
+    }
+
+    packaging {
+        resources {
+            // Lite fork: version marker files are not read at runtime.
+            excludes += "/META-INF/*.version"
+        }
     }
 
     buildFeatures {
@@ -101,7 +115,10 @@ android {
         create("fdroid") {
             dimension = "version"
             applicationIdSuffix = ".fdroid"
-            proguardFiles.add(file("fdroid-no-obfuscate.pro"))
+            // Lite fork: English only, single density bucket (xxhdpi, same
+            // choice as the dev flavor), and R8 obfuscation enabled by not
+            // adding fdroid-no-obfuscate.pro.
+            resourceConfigurations.addAll(listOf("en", "xxhdpi"))
         }
     }
 

@@ -34,12 +34,10 @@ import proton.android.authenticator.features.imports.passwords.ui.ImportsPasswor
 import proton.android.authenticator.features.imports.permissions.ui.ImportsPermissionsScreen
 import proton.android.authenticator.features.imports.scan.ui.ImportsScanScreen
 import proton.android.authenticator.features.logs.master.ui.LogsMasterScreen
-import proton.android.authenticator.features.qa.ui.QaMenuMasterScreen
 import proton.android.authenticator.features.settings.master.ui.SettingsMasterScreen
 import proton.android.authenticator.navigation.domain.commands.NavigationCommand
 import proton.android.authenticator.navigation.domain.graphs.backups.BackupsNavigationDestination
 import proton.android.authenticator.navigation.domain.graphs.exports.ExportsNavigationDestination
-import proton.android.authenticator.navigation.domain.graphs.qa.QaMenuNavigationDestination
 import proton.android.authenticator.navigation.domain.graphs.sync.SyncDisableNavigationDestination
 import proton.android.authenticator.navigation.domain.graphs.sync.SyncNavigationDestination
 import proton.android.authenticator.shared.common.domain.builds.BuildFlavorType
@@ -137,11 +135,8 @@ internal fun NavGraphBuilder.settingsNavigationGraph(
                         buildFlavorType = buildFlavorType
                     ).also(onNavigate)
                 },
-                onVersionNameClick = {
-                    NavigationCommand.NavigateTo(
-                        destination = QaMenuNavigationDestination
-                    ).also(onNavigate)
-                }
+                // Lite fork: QA menu removed, version tap is a no-op.
+                onVersionNameClick = {}
             )
         }
 
@@ -257,17 +252,6 @@ internal fun NavGraphBuilder.settingsNavigationGraph(
                     NavigationCommand.ShareFileViaEmail(
                         fileUri = logsFileUri,
                         context = context
-                    ).also(onNavigate)
-                }
-            )
-        }
-
-        composable<QaMenuNavigationDestination> {
-            QaMenuMasterScreen(
-                onDismissed = {
-                    NavigationCommand.PopupTo(
-                        destination = SettingsMasterNavigationDestination,
-                        inclusive = false
                     ).also(onNavigate)
                 }
             )
